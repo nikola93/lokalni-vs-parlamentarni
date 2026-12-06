@@ -1,0 +1,359 @@
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --text: #0b0b0b;
+  --text-2: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --hover: rgba(11, 11, 11, 0.04);
+  --sns: #eb6834;
+  --studenti: #a8213a;
+  --good: #0ca30c;
+  --good-text: #006300;
+  --good-wash: rgba(12, 163, 12, 0.10);
+  --good-wash-hover: rgba(12, 163, 12, 0.16);
+  --good-halo: #e4f3e3;
+  --shadow: 0 8px 24px rgba(11, 11, 11, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --text: #f0efec;
+    --text-2: #c3c2b7;
+    --muted: #898781;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --border: rgba(255, 255, 255, 0.10);
+    --hover: rgba(255, 255, 255, 0.04);
+    --sns: #e06f22;
+    --studenti: #b8354d;
+    --good-text: #0ca30c;
+    --good-wash: rgba(12, 163, 12, 0.14);
+    --good-wash-hover: rgba(12, 163, 12, 0.22);
+    --good-halo: #182d17;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d;
+  --surface: #1a1a19;
+  --text: #f0efec;
+  --text-2: #c3c2b7;
+  --muted: #898781;
+  --grid: #2c2c2a;
+  --axis: #383835;
+  --border: rgba(255, 255, 255, 0.10);
+  --hover: rgba(255, 255, 255, 0.04);
+  --sns: #e06f22;
+  --studenti: #b8354d;
+  --good-text: #0ca30c;
+  --good-wash: rgba(12, 163, 12, 0.14);
+  --good-wash-hover: rgba(12, 163, 12, 0.22);
+  --good-halo: #182d17;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.strana {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+}
+
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; font-weight: 650; }
+h2 { font-size: 18px; margin: 0; font-weight: 600; }
+a { color: var(--text); }
+
+.podnaslov, .ciklus-opis { color: var(--text-2); margin: 0; }
+.podnaslov { max-width: 62ch; }
+
+/* Stat tiles */
+
+.plocice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 20px;
+}
+
+.plocica {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.plocica--dobro { border-left: 3px solid var(--good); }
+.plocica-oznaka { color: var(--text-2); font-size: 13px; }
+.plocica-vrednost { font-size: 32px; font-weight: 600; line-height: 1.25; margin: 4px 0 2px; }
+.plocica-opis { color: var(--muted); font-size: 13px; }
+
+/* Legend */
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--text-2);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.legenda-stavka { display: inline-flex; align-items: center; gap: 8px; }
+
+.kljuc { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.kljuc--sns { background: var(--sns); }
+.kljuc--stu { background: var(--studenti); }
+.kljuc--prazan { border: 2px solid var(--text-2); }
+.kljuc--pun { background: var(--text-2); }
+.kljuc--prag {
+  width: 16px;
+  border-radius: 3px;
+  background: var(--good-wash);
+  border-left: 3px solid var(--good);
+}
+
+/* Cycle section */
+
+.ciklus { margin-top: 28px; }
+.ciklus-zaglavlje { margin-bottom: 12px; }
+.ciklus-opis { font-size: 13px; margin-top: 2px; }
+
+.grafikon {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 24px 12px 12px;
+}
+
+.red, .osa {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+
+.red {
+  --halo: var(--surface);
+  border-left: 3px solid transparent;
+  outline: none;
+}
+
+.red:hover, .red:focus-visible { background: var(--hover); }
+.red:focus-visible { box-shadow: inset 0 0 0 2px var(--text-2); }
+
+.grafikon .red--prag {
+  --halo: var(--good-halo);
+  background: var(--good-wash);
+  border-left-color: var(--good);
+}
+
+.grafikon .red--prag + .red--prag { margin-top: 2px; }
+.grafikon .red--prag:hover, .grafikon .red--prag:focus-visible { background: var(--good-wash-hover); }
+
+.red-naziv {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 12px 8px 8px;
+  font-weight: 500;
+}
+
+.znacka {
+  color: var(--good-text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Plot: hairline grid at 0/25/75/100, the 50% threshold a step stronger */
+
+.red-plot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 0;
+  background-image:
+    linear-gradient(var(--grid), var(--grid)),
+    linear-gradient(var(--grid), var(--grid)),
+    linear-gradient(var(--grid), var(--grid)),
+    linear-gradient(var(--grid), var(--grid));
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 25% 0, 75% 0, 100% 0;
+}
+
+.red-plot::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--muted);
+}
+
+.traka { position: relative; height: 18px; z-index: 1; }
+.traka--sns { --c: var(--sns); }
+.traka--stu { --c: var(--studenti); }
+
+.veza {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: var(--c);
+  opacity: 0.55;
+  border-radius: 1px;
+}
+
+.tacka {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.tacka--lok { background: var(--surface); border: 2px solid var(--c); }
+.tacka--parl { background: var(--c); }
+
+.vrednost {
+  position: absolute;
+  top: 50%;
+  font-size: 12px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 0 2px var(--halo), 0 0 2px var(--halo), 0 0 3px var(--halo);
+}
+
+.vrednost--desno { transform: translate(12px, -50%); }
+.vrednost--levo { transform: translate(calc(-100% - 12px), -50%); }
+
+.osa { margin-top: 4px; }
+.osa-skala { position: relative; height: 20px; margin-left: 3px; }
+
+.osa-skala span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.osa-skala .osa-prag { color: var(--text-2); font-weight: 600; }
+
+/* Table view */
+
+.tabela-omot { margin-top: 10px; }
+
+.tabela-omot summary {
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: 14px;
+  padding: 6px 0;
+}
+
+.tabela-skrol {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-top: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  padding: 8px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--grid);
+  white-space: nowrap;
+}
+
+thead th { color: var(--text-2); font-weight: 500; font-size: 13px; }
+tbody th { text-align: left; font-weight: 500; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+tr.red--prag { background: var(--good-wash); }
+tr.red--prag + tr.red--prag > * { border-top: 2px solid var(--surface); }
+
+/* Notes */
+
+.napomene { margin-top: 40px; color: var(--text-2); font-size: 14px; }
+.napomene h2 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+.napomene ul { margin: 0; padding-left: 20px; }
+.napomene li { margin: 4px 0; }
+
+/* Tooltip */
+
+.tooltip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 10px 12px;
+  font-size: 13px;
+  max-width: 300px;
+}
+
+.tooltip-naslov { font-weight: 600; margin-bottom: 6px; }
+
+.tooltip-stavka {
+  display: grid;
+  grid-template-columns: 14px auto;
+  column-gap: 8px;
+  align-items: baseline;
+  margin-top: 4px;
+}
+
+.tooltip-kljuc { height: 2px; border-radius: 1px; align-self: center; }
+.tooltip-kljuc--sns { background: var(--sns); }
+.tooltip-kljuc--stu { background: var(--studenti); }
+.tooltip-stavka strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tooltip-stavka span { color: var(--text-2); }
+
+@media (max-width: 700px) {
+  .strana { padding-top: 24px; }
+  h1 { font-size: 23px; }
+  .plocice { grid-template-columns: 1fr; }
+  .grafikon { padding: 8px 20px 8px 8px; }
+  .red, .osa { grid-template-columns: minmax(0, 1fr); }
+  .red-naziv {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 4px 0;
+  }
+  .osa .red-naziv { display: none; }
+}

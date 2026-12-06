@@ -1,0 +1,18 @@
+# Python / virtualenv
+.venv/
+__pycache__/
+*.pyc
+
+# Local database (only Django's built-in tables, no project data)
+db.sqlite3
+
+# Static export output (built by the Pages workflow)
+_site/
+
+# Editor and tooling
+.DS_Store
+.idea/
+.claude/
+
+# Unrelated local script
+main.py

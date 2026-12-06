@@ -1,0 +1,160 @@
+{% load static l10n brojevi %}<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lokalni naspram parlamentarnih</title>
+  {% if stil_css %}<style>
+{{ stil_css|safe }}
+  </style>{% else %}<link rel="stylesheet" href="{% static 'rezultati/stil.css' %}">{% endif %}
+</head>
+<body>
+<main class="strana">
+
+  <header class="zaglavlje">
+    <h1>Lokalni izbori naspram parlamentarnih 2026.</h1>
+    <p class="podnaslov">
+      SNS i Studentska lista po opštinama: rezultati sa lokalnih izbora u poređenju sa
+      parlamentarnim izborima 2026.
+    </p>
+  </header>
+
+  <section class="plocice" aria-label="Sažetak">
+    <div class="plocica plocica--dobro">
+      <div class="plocica-oznaka">Studentska lista prešla {{ prag|floatformat:0 }}%</div>
+      <div class="plocica-vrednost">{{ presli }} od {{ ukupno }}</div>
+      <div class="plocica-opis">opština u kojima na lokalnim nije imala {{ prag|floatformat:0 }}%</div>
+    </div>
+    <div class="plocica">
+      <div class="plocica-oznaka">Prosečna promena SNS-a</div>
+      <div class="plocica-vrednost">{{ prosek_sns|znak }}%</div>
+      <div class="plocica-opis">SNS je manji u {{ sns_manje }} od {{ ukupno }} opština</div>
+    </div>
+    <div class="plocica">
+      <div class="plocica-oznaka">Veća izlaznost</div>
+      <div class="plocica-vrednost">{{ veca_izlaznost }} od {{ ukupno }}</div>
+      <div class="plocica-opis">opština sa većom izlaznošću nego na lokalnim</div>
+    </div>
+  </section>
+
+  <div class="legenda" aria-label="Legenda">
+    <span class="legenda-stavka"><span class="kljuc kljuc--sns"></span>SNS</span>
+    <span class="legenda-stavka"><span class="kljuc kljuc--stu"></span>Studentska lista</span>
+    <span class="legenda-stavka"><span class="kljuc kljuc--prazan"></span>lokalni izbori</span>
+    <span class="legenda-stavka"><span class="kljuc kljuc--pun"></span>parlamentarni 2026.</span>
+    <span class="legenda-stavka"><span class="kljuc kljuc--prag"></span>Studentska lista sada preko {{ prag|floatformat:0 }}%, a na lokalnim nije bila</span>
+  </div>
+
+  {% for ciklus in ciklusi %}
+  <section class="ciklus" id="{{ ciklus.slug }}">
+    <div class="ciklus-zaglavlje">
+      <h2>{{ ciklus.naslov }}</h2>
+      <p class="ciklus-opis">
+        {{ ciklus.redovi|length }} opština · Studentska lista preko {{ prag|floatformat:0 }}% u
+        {{ ciklus.presli }} · poređano po rezultatu Studentske liste
+      </p>
+    </div>
+
+    <div class="grafikon" role="img"
+         aria-label="{{ ciklus.naslov }}: SNS i Studentska lista po opštinama, lokalni naspram parlamentarnih izbora">
+      {% for red in ciklus.redovi %}{% with o=red.o %}
+      <div class="red{% if o.presao_prag %} red--prag{% endif %}" tabindex="0"
+           data-naziv="{{ o.naziv }}"
+           data-lokalni="{{ ciklus.lokalni }}"
+           data-sns-lok="{{ o.lok_sns|floatformat:2 }}%"
+           data-sns-parl="{{ o.parl_sns|floatformat:2 }}%"
+           data-sns-delta="{{ o.delta_sns|znak }}"
+           data-stu-lok="{{ o.lok_studenti|floatformat:2 }}%"
+           data-stu-parl="{{ o.parl_studenti|floatformat:2 }}%"
+           data-stu-delta="{{ o.delta_studenti|znak }}"
+           data-izl-lok="{{ o.lok_izlaznost|floatformat:2 }}%"
+           data-izl-parl="{{ o.parl_izlaznost|floatformat:2 }}%">
+        <div class="red-naziv">
+          <span>{{ o.naziv }}</span>
+          {% if o.presao_prag %}<span class="znacka">✓ preko {{ prag|floatformat:0 }}%</span>{% endif %}
+        </div>
+        <div class="red-plot">
+          {% localize off %}
+          {% for s in red.trake %}
+          <div class="traka traka--{{ s.klasa }}">
+            <span class="veza" style="left: {{ s.od }}%; width: {{ s.sirina }}%"></span>
+            <span class="tacka tacka--lok" style="left: {{ s.lok }}%"></span>
+            <span class="tacka tacka--parl" style="left: {{ s.parl }}%"></span>
+            <span class="vrednost vrednost--{{ s.oznaka }}" style="left: {{ s.parl }}%">{{ s.parl|floatformat:2 }}</span>
+          </div>
+          {% endfor %}
+          {% endlocalize %}
+        </div>
+      </div>
+      {% endwith %}{% endfor %}
+
+      <div class="osa" aria-hidden="true">
+        <div class="red-naziv"></div>
+        <div class="osa-skala">
+          <span style="left: 0%">0%</span>
+          <span style="left: 25%">25%</span>
+          <span class="osa-prag" style="left: 50%">50%</span>
+          <span style="left: 75%">75%</span>
+          <span style="left: 100%">100%</span>
+        </div>
+      </div>
+    </div>
+
+    <details class="tabela-omot">
+      <summary>Tabela sa svim brojevima</summary>
+      <div class="tabela-skrol">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Opština</th>
+              <th scope="col">SNS {{ ciklus.lokalni|lower }}</th>
+              <th scope="col">SNS parl. 2026.</th>
+              <th scope="col">Δ SNS</th>
+              <th scope="col">Studenti {{ ciklus.lokalni|lower }}</th>
+              <th scope="col">Studenti parl. 2026.</th>
+              <th scope="col">Δ</th>
+              <th scope="col">Izlaznost {{ ciklus.lokalni|lower }}</th>
+              <th scope="col">Izlaznost parl. 2026.</th>
+              <th scope="col">Δ</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for red in ciklus.redovi %}{% with o=red.o %}
+            <tr{% if o.presao_prag %} class="red--prag"{% endif %}>
+              <th scope="row">{{ o.naziv }}{% if o.presao_prag %} <span class="znacka">✓</span>{% endif %}</th>
+              <td>{{ o.lok_sns|floatformat:2 }}</td>
+              <td>{{ o.parl_sns|floatformat:2 }}</td>
+              <td>{{ o.delta_sns|znak }}</td>
+              <td>{{ o.lok_studenti|floatformat:2 }}</td>
+              <td>{{ o.parl_studenti|floatformat:2 }}</td>
+              <td>{{ o.delta_studenti|znak }}</td>
+              <td>{{ o.lok_izlaznost|floatformat:2 }}</td>
+              <td>{{ o.parl_izlaznost|floatformat:2 }}</td>
+              <td>{{ o.delta_izlaznost|znak }}</td>
+            </tr>
+            {% endwith %}{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+  {% endfor %}
+
+  <footer class="napomene">
+    <h2>Napomene</h2>
+    <ul>
+      <li>Parlamentarni rezultati: <a href="{{ rik_izvor }}">RIK</a>, presek {{ rik_presek }}, obrađena sva biračka mesta.</li>
+      <li>RIK računa procente od ukupnog broja glasalih (uključujući nevažeće listiće).</li>
+      <li>Na lokalnim izborima SNS je negde išao u koaliciji (npr. u Sevojnu SNS–SPS–PUPS), a na parlamentarnim odvojeno od SPS-a.</li>
+      <li>Za lokalne izbore kao Studentska lista prikazan je rezultat glavne liste protiv SNS-a; ona nije svuda nosila to ime, pa je poređenje okvirno.</li>
+    </ul>
+  </footer>
+
+</main>
+
+<div class="tooltip" role="tooltip" hidden></div>
+{% if tooltip_js %}<script>
+{{ tooltip_js|safe }}
+</script>{% else %}<script src="{% static 'rezultati/tooltip.js' %}"></script>{% endif %}
+</body>
+</html>
